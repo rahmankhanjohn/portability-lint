@@ -39,4 +39,4 @@ Outputs a portability score (0-100).
 ## Related
 
 - Article 18: "Multi-cloud: What Survives a Second Cloud"
-- XERJ Corpus Hub: not yet selected
+- XERJ Corpus Hub: corpus live on the hub, whole repository at a pinned commit, agreed 2026-10-30
