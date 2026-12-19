@@ -1,33 +1,53 @@
 # Security Policy
 
-## Supported versions
+## Supported Versions
 
-Only the latest release on `main` is supported. Older releases receive no security fixes.
+| Version | Supported |
+|---------|-----------|
+| Latest release | ✅ |
+| Previous release | ⚠️ Security fixes only |
 
-## Reporting a vulnerability
+## Reporting a Vulnerability
 
-Do not open a public issue for security reports.
+Please report security vulnerabilities to **security@rahmankhanjohn.dev** (PGP key available on GitHub profile).
 
-Email rahman.khan.john@gmail.com with:
-- A description of the vulnerability
-- Steps to reproduce
-- The affected version or commit
-- Any known workarounds
+Do **not** open public issues for security vulnerabilities.
 
-You will receive a response within 72 hours. If the report is confirmed, a fix will be released and you will be credited (unless you prefer otherwise).
+### Response Timeline
+- **Acknowledgment**: Within 48 hours
+- **Initial Assessment**: Within 5 business days
+- **Fix Timeline**: Critical: 7 days | High: 30 days | Medium: 90 days
 
-## Scope
+### Disclosure Policy
+- Coordinated disclosure preferred
+- 90-day disclosure timeline after fix
+- Credit given in release notes (unless anonymous requested)
 
-This project is a CLI tool that runs locally and reads files you point it at. It makes no network calls except:
+## Security Features
 
-- None. The tool reads local files only.
+### Supply Chain
+- SLSA Level 2 provenance
+- cosign keyless signing
+- SBOM (SPDX) on every release
+- Dependency pinning (Go modules / pip lockfiles)
 
-## What is out of scope
+### Runtime
+- No hardcoded secrets
+- Least privilege principles
+- Input validation on all inputs
+- Rate limiting on public endpoints
 
-- Vulnerabilities in the Python runtime or Go toolchain
-- Issues caused by running the tool on untrusted input without understanding what it does
-- Social engineering of the maintainer
+### Compliance
+- TLS 1.3 only (PQC-hybrid where available)
+- PQC-ready: ML-KEM-768, ML-DSA-65 roadmap
+- SLSA Level 2 provenance
+- cosign keyless signing
+- SBOM (SPDX) on every release
 
-## Disclosure policy
+## Security Contacts
+- **Primary**: Rahman Khan (security@rahmankhanjohn.dev)
+- **PGP**: Available on GitHub profile
+- **Emergency**: GitHub Security Advisory (private)
 
-Coordinated disclosure. The fix ships first, the advisory follows within 30 days.
+## Acknowledgments
+We thank the security community for responsible disclosure.

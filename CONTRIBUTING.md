@@ -1,62 +1,55 @@
-# Contributing to portability-lint
+# Contributing
 
-Thanks for taking the time to contribute.
+## How to Contribute
 
-## What this project is
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Make your changes
+4. Run tests: `make test` or `go test ./...` / `pytest -v`
+3. Commit: `git commit -m 'feat: add amazing feature'`
+4. Push: `git push origin feature/amazing-feature`
+4. Open a Pull Request
 
-A single-file Python CLI that finds what would break if code moved to another cloud: blockers vs soft dependencies, with a portability score. Zero dependencies, MIT licence.
+## Pull Request Process
 
-## Getting started
+1. Ensure CI passes (tests, security, build)
+2. Update documentation if needed
+3. Add tests for new functionality
+5. Request review from maintainers
+6. Address review feedback
+6. Merge after approval
 
-```
-git clone https://github.com/rahmankhanjohn/portability-lint.git
-cd portability-lint
-python -m unittest test_portability_lint -v
-```
+## Code Style
 
-All tests should pass on Python 3.9 or newer. No install step.
+### Go
+- `gofmt` / `gofumpt`
+- `golangci-lint` passes
+- `go test ./... -race` passes
 
-## Rules of the codebase
+### Python
+- `black` formatting
+- `ruff` linting passes
+- `mypy` type checking passes
+- `pytest` passes with coverage
 
-1. **No dependencies.** Standard library only. If a feature needs a third-party package, it does not go in this repo.
-None
-2. **Single file.** `portability_lint.py` is the whole tool. Keep it that way.
-3. **Every feature needs a test.** Add a test in `test_portability_lint.py` that fails without your change.
-4. **Exit codes matter.** 0 = pass, 1 = fail, 2 = error. Do not break this contract.
-5. **Plain English in output.** Every number carries a plain sentence explaining what it means. No jargon without a gloss.
-6. **No em dashes.** Use periods or commas.
+## Commit Messages
 
-## How to contribute
+Follow Conventional Commits:
+- `feat:` new feature
+- `fix:` bug fix
+- `docs:` documentation
+- `refactor:` code restructuring
+- `test:` adding tests
+- `chore:` maintenance
 
-1. Fork the repository.
-2. Create a branch: `git checkout -b feat/your-change`.
-3. Make your change. Add or update tests.
-4. Run the full suite: `python -m unittest test_portability_lint -v`.
-5. Run the smoke test: `python portability_lint.py . --json`.
-6. Open a pull request with a short description of what you changed and why.
+Example: `feat: add PQC-hybrid TLS support`
 
-## What we are looking for
+## Security
 
-- Additional checks and validation rules
-- Better heuristics for edge cases
-- Additional output formats
-- Documentation improvements
-- Bug reports with reproduction steps
+- Run security scans before PR: `trivy fs .`
+- No secrets in code
+- Dependencies scanned via Dependabot
 
-## What we are not looking for
+## License
 
-- New dependencies
-- Rewriting the tool in another language
-- Features that require elevated privileges
-
-## Reporting bugs
-
-Open a GitHub issue with:
-- The command you ran
-- The output you got
-- The output you expected
-- Your Python version and operating system
-
-## Code of conduct
-
-Be direct, be specific, be kind. This is a tool for operators who are already having a hard quarter. Don't make them work harder to use it.
+By contributing, you agree your contributions are licensed under the project's license (MIT/Apache-2.0).
